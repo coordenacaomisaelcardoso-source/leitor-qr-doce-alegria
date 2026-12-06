@@ -49,8 +49,8 @@ function iniciarLeitor() {
         document.getElementById("resultado").innerText =
           "Código encontrado: " + codigo;
 window.location.href =
-"https://script.google.com/macros/s/AKfycbw0vbLBa5PXvHhyCaG2MWNmGRB7HD6lIpihXGEAOhQFRbkYjkeK7p3Ym0shrT9GPxIZsw/exec?codigo="
-+ encodeURIComponent(codigo);
+"https://script.google.com/macros/s/AKfycbw0vbLBa5PXvHhyCaG2MWNmGRB7HD6lIpihXGEAOhQFRbkYjkeK7p3Ym0shrT9GPxIZsw/exec?codigo=" 
++ encodeURIComponent(codigo.trim());
       });
     }
   ).catch(function(erro) {
