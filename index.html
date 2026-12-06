@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patrimônio - Creche Doce Alegria</title>
+<script src="https://unpkg.com/html5-qrcode"></script>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 20px;
+  background: #f5f5f5;
+}
+h2 { color: #38734b; }
+#reader {
+  width: 100%;
+  max-width: 400px;
+  margin: 20px auto;
+}
+button {
+  padding: 14px;
+  background: #38734b;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 17px;
+}
+</style>
+</head>
+<body>
+
+<h2>Creche Doce Alegria</h2>
+<h3>Leitor de Patrimônio</h3>
+
+<div id="reader"></div>
+<p id="resultado">Aponte a câmera para a etiqueta.</p>
+
+<script>
+function iniciarLeitor() {
+  const leitor = new Html5Qrcode("reader");
+
+  leitor.start(
+    { facingMode: "environment" },
+    { fps: 10, qrbox: 250 },
+    function(codigo) {
+      leitor.stop().then(function() {
+        document.getElementById("resultado").innerText =
+          "Código encontrado: " + codigo;
+
+        // O endereço do sistema será configurado depois.
+      });
+    }
+  ).catch(function(erro) {
+    document.getElementById("resultado").innerText =
+      "Não foi possível abrir a câmera: " + erro;
+  });
+}
+
+iniciarLeitor();
+</script>
+
+</body>
+</html>
